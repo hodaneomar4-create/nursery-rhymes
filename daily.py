@@ -16,6 +16,11 @@ TITLE_STYLES = [
 
 
 def main():
+    if os.environ.get("CHECK_ONLY") == "true":
+        from upload import access_token
+        access_token()
+        print("YouTube sign-in works. No video uploaded (check only).")
+        return
     day = (datetime.date.today() - START).days
     if len(sys.argv) > 1:
         day = int(sys.argv[1])

@@ -3,7 +3,12 @@ name: Daily nursery rhyme
 on:
   schedule:
     - cron: "40 12 * * *"   # 12:40 UTC = 7:40am US Eastern (8:40am during daylight time)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Only test the YouTube sign-in, don't upload"
+        type: boolean
+        default: false
 
 jobs:
   post:
@@ -22,3 +27,4 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          CHECK_ONLY: ${{ inputs.check_only }}
