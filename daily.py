@@ -6,7 +6,7 @@ tempo and instrument change. Set DRY_RUN=1 to render without uploading.
 import datetime, os, subprocess, sys
 from rhymes import RHYMES
 
-START = datetime.date(2026, 12, 16)   # day 0
+START = datetime.date(2026, 12, 15)   # day 0
 TITLE_STYLES = [
     "{t} | Sing-Along Nursery Rhyme for Kids",
     "{t} | Nursery Rhymes & Kids Songs with Lyrics",
